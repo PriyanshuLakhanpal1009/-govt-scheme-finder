@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YojanaFind — Find Every Scheme You Qualify For</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --bg:#0f1410;
+    --bg-warm:#fbfaf6;
+    --panel:#ffffff;
+    --line:#e5e1d4;
+    --line-dark:#2b3128;
+    --ink:#1a1d17;
+    --muted:#6f6e60;
+    --saffron:#e08a2c;
+    --saffron-deep:#b8651a;
+    --saffron-soft:#fcecd6;
+    --green:#1c7a4a;
+    --green-soft:#e2f2e7;
+    --navy:#1b3a5c;
+    --navy-soft:#e8eef6;
+    --cream:#fbfaf6;
+    --shadow:0 2px 16px rgba(20,20,10,0.05);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg-warm);
+    color:var(--ink);
+    font-family:'Source Sans 3', system-ui, sans-serif;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:700; margin:0;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse 900px 500px at 80% -10%, rgba(224,138,44,0.18), transparent 60%),
+      radial-gradient(ellipse 700px 400px at 10% 0%, rgba(28,122,74,0.15), transparent 60%),
+      var(--bg);
+    color:#f3f1e8;
+    padding:0 28px 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:22px 0 56px;
+  }
+  .topbar-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 0 36px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    margin-bottom:40px;
+    font-size:0.78rem;
+    color:rgba(243,241,232,0.55);
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .tricolor{display:flex; flex-direction:column; width:7px; height:32px; border-radius:2px; overflow:hidden;}
+  .tricolor div{flex:1;}
+  .tricolor .s{background:var(--saffron);}
+  .tricolor .w{background:#f3f1e8;}
+  .tricolor .g{background:var(--green);}
+  .brand-name{font-family:'Fraunces', serif; font-size:1.15rem; color:#f3f1e8; font-weight:700;}
+  .pill{
+    border:1px solid rgba(243,241,232,0.2);
+    padding:4px 11px;
+    border-radius:20px;
+  }
+
+  .hero h1{
+    font-size:3rem;
+    line-height:1.08;
+    max-width:680px;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--saffron);
+  }
+  .hero p.lede{
+    font-size:1.05rem;
+    color:rgba(243,241,232,0.72);
+    max-width:540px;
+    margin:18px 0 30px;
+    line-height:1.6;
+  }
+
+  .hero-stats{
+    display:flex;
+    gap:36px;
+    margin-top:6px;
+  }
+  .hero-stat .num{font-family:'Fraunces', serif; font-size:1.8rem; color:#f3f1e8;}
+  .hero-stat .label{font-size:0.74rem; color:rgba(243,241,232,0.5); text-transform:uppercase; letter-spacing:0.05em; margin-top:2px;}
+
+  /* ---------- Search dock ---------- */
+  .search-dock{
+    max-width:1120px;
+    margin:-34px auto 0;
+    padding:0 28px;
+    position:relative;
+    z-index:5;
+  }
+  .search-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 12px 32px rgba(20,20,10,0.12);
+    padding:18px 20px;
+  }
+  .search-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:14px;
+    margin-bottom:14px;
+  }
+  .search-row .icon{color:var(--saffron-deep); font-size:1.1rem;}
+  .search-row input{
+    flex:1; border:none; outline:none; font-size:1.05rem; font-family:inherit; background:none; color:var(--ink);
+  }
+  .search-row input::placeholder{color:#a6a497;}
+
+  .filter-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .filter-row select{
+    padding:9px 12px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--cream);
+    font-family:inherit;
+    font-size:0.84rem;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .sort-toggle{
+    margin-left:auto;
+    display:flex;
+    gap:6px;
+  }
+  .sort-toggle button{
+    border:1px solid var(--line);
+    background:var(--cream);
+    padding:9px 13px;
+    border-radius:8px;
+    font-size:0.82rem;
+    cursor:pointer;
+    color:var(--muted);
+  }
+  .sort-toggle button.active{
+    background:var(--navy); color:#fff; border-color:var(--navy);
+  }
+
+  /* ---------- Eligibility tool ---------- */
+  main{
+    max-width:1120px;
+    margin:0 auto;
+    padding:34px 28px 80px;
+    display:grid;
+    grid-template-columns:300px 1fr;
+    gap:24px;
+  }
+  @media(max-width:880px){ main{grid-template-columns:1fr;} .hero h1{font-size:2.2rem;} }
+
+  .sidebar{
+    position:sticky;
+    top:20px;
+    height:fit-content;
+  }
+  .elig-card{
+    background:var(--navy);
+    color:#eef3f9;
+    border-radius:14px;
+    padding:22px;
+    margin-bottom:18px;
+  }
+  .elig-card h2{font-size:1.1rem; color:#fff; margin-bottom:4px;}
+  .elig-card .sub{font-size:0.82rem; color:rgba(238,243,249,0.65); margin-bottom:16px; line-height:1.5;}
+  .elig-card label{
+    display:block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em;
+    color:rgba(238,243,249,0.55); margin:12px 0 5px;
+  }
+  .elig-card select{
+    width:100%;
+    padding:9px 10px;
+    border-radius:7px;
+    border:1px solid rgba(238,243,249,0.2);
+    background:rgba(255,255,255,0.06);
+    color:#fff;
+    font-family:inherit;
+    font-size:0.85rem;
+  }
+  .elig-card select option{color:#111;}
+  .elig-card button{
+    width:100%;
+    margin-top:16px;
+    padding:11px;
+    border:none;
+    border-radius:8px;
+    background:var(--saffron);
+    color:#211103;
+    font-weight:700;
+    font-size:0.88rem;
+    cursor:pointer;
+  }
+  .elig-card button:hover{background:var(--saffron-deep); color:#fff;}
+  .elig-card .clear{
+    width:100%; margin-top:8px; background:none; border:1px solid rgba(238,243,249,0.25); color:rgba(238,243,249,0.7); font-weight:500;
+  }
+
+  .saved-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+  }
+  .saved-card h3{font-size:0.95rem; margin-bottom:10px;}
+  .saved-item{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:0.8rem; padding:7px 0; border-bottom:1px solid var(--line);
+  }
+  .saved-item:last-child{border-bottom:none;}
+  .saved-item button{background:none; border:none; color:var(--muted); cursor:pointer; font-size:0.75rem;}
+  .saved-empty{font-size:0.8rem; color:var(--muted);}
+
+  /* ---------- Results ---------- */
+  .result-count{
+    font-size:0.85rem;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+
+  .scheme-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:14px;
+    box-shadow:var(--shadow);
+    transition:border-color .15s, transform .1s;
+  }
+  .scheme-card:hover{ border-color:#d7d0bb; }
+
+  .match-bar-wrap{
+    display:flex; align-items:center; gap:10px; margin-bottom:12px;
+  }
+  .match-bar{
+    flex:1;
+    height:6px;
+    background:var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .match-bar-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--saffron), var(--green));
+    border-radius:4px;
+  }
+  .match-label{
+    font-size:0.72rem;
+    font-weight:700;
+    color:var(--green);
+    white-space:nowrap;
+  }
+
+  .top-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .scheme-card h3{font-size:1.18rem; margin-bottom:3px; font-weight:700;}
+  .ministry{color:var(--muted); font-size:0.8rem; margin-bottom:10px;}
+
+  .badge-row{display:flex; gap:6px; flex-wrap:wrap;}
+  .badge{font-size:0.71rem; padding:3px 10px; border-radius:20px; font-weight:700; white-space:nowrap;}
+  .badge-cat{background:var(--navy-soft); color:var(--navy);}
+  .badge-state{background:var(--saffron-soft); color:var(--saffron-deep);}
+
+  .bookmark-btn{
+    border:1px solid var(--line);
+    background:var(--cream);
+    width:34px; height:34px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:1rem;
+    flex-shrink:0;
+  }
+  .bookmark-btn.active{background:var(--saffron-soft); border-color:var(--saffron);}
+
+  .desc{font-size:0.9rem; color:#3c3b34; line-height:1.6; margin:12px 0;}
+
+  .eligibility{
+    background:var(--green-soft);
+    border-radius:9px;
+    padding:11px 14px;
+    font-size:0.83rem;
+    color:#175c3b;
+    margin-bottom:12px;
+  }
+  .eligibility strong{display:block; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:3px;}
+
+  .bottom-row{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:0.85rem; flex-wrap:wrap; gap:8px;
+  }
+  .benefit{font-weight:700; color:var(--green);}
+  .apply-link{color:var(--navy); font-weight:600; text-decoration:none; border-bottom:1px solid var(--navy); font-size:0.85rem;}
+
+  .empty{
+    text-align:center; padding:60px 20px; color:var(--muted);
+    border:1px dashed var(--line); border-radius:14px; background:var(--panel);
+  }
+
+  footer{
+    text-align:center; color:var(--muted); font-size:0.78rem;
+    padding:26px; border-top:1px solid var(--line);
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .scheme-card{animation:fadeUp .35s ease backwards;}
+    @keyframes fadeUp{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="tricolor"><div class="s"></div><div class="w"></div><div class="g"></div></div>
+        <span class="brand-name">YojanaFind</span>
+      </div>
+      <span class="pill">Demo portal · not affiliated with the Government of India</span>
+    </div>
+
+    <h1>Find every government <em>yojana</em> you actually qualify for.</h1>
+    <p class="lede">Search 12+ central and state welfare schemes in plain language, filter by your occupation and income, and stop missing benefits you're entitled to.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">12+</div><div class="label">Schemes indexed</div></div>
+      <div class="hero-stat"><div class="num">6</div><div class="label">Categories</div></div>
+      <div class="hero-stat"><div class="num">2</div><div class="label">States covered</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="search-dock">
+  <div class="search-card">
+    <div class="search-row">
+      <span class="icon">🔍</span>
+      <input id="searchInput" placeholder="Try 'farmer income support' or 'student scholarship'...">
+    </div>
+    <div class="filter-row">
+      <select id="categoryFilter"><option value="All">All Categories</option></select>
+      <select id="stateFilter"><option value="All">All States</option></select>
+      <select id="incomeFilter">
+        <option value="All">Any Income Group</option>
+        <option value="BPL">Below Poverty Line</option>
+        <option value="Low">Low Income</option>
+        <option value="Middle">Middle Income</option>
+        <option value="Any">No Income Limit</option>
+      </select>
+      <div class="sort-toggle">
+        <button id="sortRelevance" class="active" onclick="setSort('relevance')">Best Match</button>
+        <button id="sortAZ" onclick="setSort('az')">A–Z</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="sidebar">
+    <div class="elig-card">
+      <h2>Quick Eligibility Check</h2>
+      <div class="sub">Tell us about yourself, we'll rank schemes by how well you match.</div>
+      <label>Occupation</label>
+      <select id="occupation">
+        <option value="">Select occupation</option>
+        <option value="Farmer">Farmer</option>
+        <option value="Student">Student</option>
+        <option value="Self-employed">Self-employed / Business</option>
+        <option value="Unemployed">Unemployed</option>
+        <option value="Laborer">Daily wage laborer</option>
+        <option value="Senior">Senior citizen</option>
+        <option value="Woman">Woman entrepreneur</option>
+      </select>
+      <label>Annual household income</label>
+      <select id="incomeGroup">
+        <option value="">Select income range</option>
+        <option value="BPL">Below Poverty Line</option>
+        <option value="Low">Below ₹2.5 lakh</option>
+        <option value="Middle">₹2.5–8 lakh</option>
+        <option value="Any">Above ₹8 lakh</option>
+      </select>
+      <button onclick="runEligibilityCheck()">Check My Matches</button>
+      <button class="clear" onclick="clearEligibility()">Clear</button>
+    </div>
+
+    <div class="saved-card">
+      <h3>Saved Schemes</h3>
+      <div id="savedList" class="saved-empty">No schemes saved yet — click the 🔖 icon on any card.</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="result-count" id="resultCount"></div>
+    <div id="schemeList"></div>
+  </section>
+</main>
+
+<footer>
+  Demo project for portfolio purposes — scheme data is illustrative and simplified. Always verify on the official scheme website before applying.
+</footer>
+
+<script>
+const SCHEMES = [
+  {id:1, name:"PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)", ministry:"Ministry of Agriculture & Farmers Welfare",
+    category:"Agriculture", state:"All India", income:"Any", occupation:["Farmer"],
+    desc:"Income support scheme providing direct cash transfers to small and marginal farmer families to help with agricultural and household needs.",
+    benefit:"₹6,000/year in 3 installments", eligibility:"Landholding farmer families across India, subject to exclusion criteria for higher-income categories."},
+  {id:2, name:"Ayushman Bharat — PM-JAY", ministry:"Ministry of Health & Family Welfare",
+    category:"Health", state:"All India", income:"BPL", occupation:["Farmer","Unemployed","Laborer","Self-employed"],
+    desc:"Health insurance scheme offering free secondary and tertiary care hospitalization to economically vulnerable families.",
+    benefit:"Health cover up to ₹5 lakh/family/year", eligibility:"Families identified as deprived per SECC database, mainly below poverty line."},
+  {id:3, name:"National Scholarship Portal — Pre-Matric Scholarship", ministry:"Ministry of Education",
+    category:"Education", state:"All India", income:"Low", occupation:["Student"],
+    desc:"Financial assistance for school students from minority and economically weaker sections to reduce dropout rates.",
+    benefit:"Up to ₹6,000/year", eligibility:"Students enrolled in classes 1–10 from families with annual income below specified limits."},
+  {id:4, name:"Pradhan Mantri Mudra Yojana", ministry:"Ministry of Finance",
+    category:"Business & Employment", state:"All India", income:"Any", occupation:["Self-employed","Woman"],
+    desc:"Collateral-free loans for non-corporate, non-farm small and micro enterprises to support entrepreneurship.",
+    benefit:"Loans up to ₹10 lakh", eligibility:"Small business owners, micro-entrepreneurs, and individuals seeking to start a business."},
+  {id:5, name:"Mahatma Gandhi NREGA", ministry:"Ministry of Rural Development",
+    category:"Employment", state:"All India", income:"BPL", occupation:["Unemployed","Laborer"],
+    desc:"Guarantees 100 days of wage employment per year to rural households willing to do unskilled manual work.",
+    benefit:"Guaranteed wage employment", eligibility:"Adult members of rural households willing to do unskilled manual labor."},
+  {id:6, name:"Atal Pension Yojana", ministry:"Ministry of Finance",
+    category:"Pension", state:"All India", income:"Low", occupation:["Self-employed","Laborer","Unemployed"],
+    desc:"Pension scheme for workers in the unorganized sector, providing a guaranteed monthly pension after age 60.",
+    benefit:"₹1,000–₹5,000/month pension", eligibility:"Indian citizens aged 18–40 with a bank account, primarily targeting the unorganized sector."},
+  {id:7, name:"Stand-Up India Scheme", ministry:"Ministry of Finance",
+    category:"Business & Employment", state:"All India", income:"Any", occupation:["Woman","Self-employed"],
+    desc:"Facilitates bank loans for setting up greenfield enterprises for women and SC/ST entrepreneurs.",
+    benefit:"Loans between ₹10 lakh – ₹1 crore", eligibility:"Women entrepreneurs and SC/ST individuals setting up a new enterprise."},
+  {id:8, name:"Indira Gandhi National Old Age Pension Scheme", ministry:"Ministry of Rural Development",
+    category:"Pension", state:"All India", income:"BPL", occupation:["Senior"],
+    desc:"Monthly pension support for elderly citizens living below the poverty line with no regular means of support.",
+    benefit:"Monthly pension, varies by state", eligibility:"Citizens aged 60 and above from BPL households."},
+  {id:9, name:"Pradhan Mantri Awas Yojana", ministry:"Ministry of Housing & Urban Affairs",
+    category:"Housing", state:"All India", income:"Low", occupation:["Unemployed","Laborer","Self-employed","Farmer"],
+    desc:"Affordable housing scheme aiming to provide pucca houses to eligible urban and rural poor families.",
+    benefit:"Loan interest subsidy up to ₹2.67 lakh", eligibility:"Families without a pucca house, falling under EWS/LIG income categories."},
+  {id:10, name:"Beti Bachao Beti Padhao", ministry:"Ministry of Women & Child Development",
+    category:"Education", state:"All India", income:"Any", occupation:["Student","Woman"],
+    desc:"Initiative to improve the welfare of girl children through awareness, education support, and survival protection.",
+    benefit:"Linked education & savings benefits", eligibility:"Families with girl children, especially in districts with low child sex ratio."},
+  {id:11, name:"Maharashtra — Mahatma Jyotiba Phule Jan Arogya Yojana", ministry:"Government of Maharashtra",
+    category:"Health", state:"Maharashtra", income:"BPL", occupation:["Farmer","Unemployed","Laborer"],
+    desc:"State health insurance scheme offering cashless treatment for serious illnesses to economically weaker families in Maharashtra.",
+    benefit:"Health cover up to ₹1.5 lakh/family/year", eligibility:"BPL and select APL families residing in Maharashtra."},
+  {id:12, name:"Tamil Nadu — Marriage Assistance Scheme", ministry:"Government of Tamil Nadu",
+    category:"Welfare", state:"Tamil Nadu", income:"Low", occupation:["Woman","Laborer"],
+    desc:"Financial assistance to economically weaker families in Tamil Nadu for their daughters' marriage expenses.",
+    benefit:"One-time cash assistance", eligibility:"Tamil Nadu residents from low-income families with a daughter getting married."},
+];
+
+const categories = [...new Set(SCHEMES.map(s=>s.category))].sort();
+const states = [...new Set(SCHEMES.map(s=>s.state))].sort();
+const categoryFilter = document.getElementById("categoryFilter");
+const stateFilter = document.getElementById("stateFilter");
+const incomeFilter = document.getElementById("incomeFilter");
+const searchInput = document.getElementById("searchInput");
+
+categories.forEach(c => categoryFilter.innerHTML += `<option value="${c}">${c}</option>`);
+states.forEach(s => stateFilter.innerHTML += `<option value="${s}">${s}</option>`);
+
+let occupationActive = null;
+let incomeGroupActive = null;
+let sortMode = "relevance";
+
+const SAVED_KEY = "yojana_saved_v1";
+function loadSaved(){ try{ return JSON.parse(localStorage.getItem(SAVED_KEY)) || []; } catch(e){ return []; } }
+function persistSaved(arr){ localStorage.setItem(SAVED_KEY, JSON.stringify(arr)); }
+let saved = loadSaved();
+
+function toggleSave(id){
+  if(saved.includes(id)) saved = saved.filter(s=>s!==id);
+  else saved.push(id);
+  persistSaved(saved);
+  render();
+  renderSaved();
+}
+
+function matchScore(s){
+  let score = 0;
+  if(occupationActive && s.occupation.includes(occupationActive)) score += 60;
+  if(incomeGroupActive && (s.income === incomeGroupActive || s.income === "Any")) score += 40;
+  if(!occupationActive && !incomeGroupActive) score = 0;
+  return score;
+}
+
+function matchesFilters(s){
+  const query = searchInput.value.toLowerCase();
+  const cat = categoryFilter.value;
+  const state = stateFilter.value;
+  const income = incomeFilter.value;
+
+  const matchesQuery = !query || s.name.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query) || s.category.toLowerCase().includes(query);
+  const matchesCat = cat === "All" || s.category === cat;
+  const matchesState = state === "All" || s.state === state || s.state === "All India";
+  const matchesIncome = income === "All" || s.income === income || s.income === "Any";
+
+  return matchesQuery && matchesCat && matchesState && matchesIncome;
+}
+
+function setSort(mode){
+  sortMode = mode;
+  document.getElementById("sortRelevance").classList.toggle("active", mode==="relevance");
+  document.getElementById("sortAZ").classList.toggle("active", mode==="az");
+  render();
+}
+window.setSort = setSort;
+
+function render(){
+  let filtered = SCHEMES.filter(matchesFilters);
+
+  if(sortMode === "relevance" && (occupationActive || incomeGroupActive)){
+    filtered = filtered.map(s => ({...s, _score: matchScore(s)})).sort((a,b)=> b._score - a._score);
+  } else if(sortMode === "az"){
+    filtered = filtered.slice().sort((a,b)=> a.name.localeCompare(b.name));
+  }
+
+  document.getElementById("resultCount").textContent = `${filtered.length} scheme${filtered.length!==1?"s":""} found`;
+
+  const list = document.getElementById("schemeList");
+  if(filtered.length === 0){
+    list.innerHTML = `<div class="empty">No schemes match your filters. Try broadening your search.</div>`;
+    return;
+  }
+
+  const showMatch = occupationActive || incomeGroupActive;
+
+  list.innerHTML = filtered.map((s, i) => {
+    const score = showMatch ? matchScore(s) : 0;
+    const isSaved = saved.includes(s.id);
+    return `
+    <div class="scheme-card" style="animation-delay:${i*0.03}s">
+      ${showMatch ? `
+        <div class="match-bar-wrap">
+          <div class="match-bar"><div class="match-bar-fill" style="width:${score}%"></div></div>
+          <span class="match-label">${score}% match</span>
+        </div>
+      ` : ``}
+      <div class="top-row">
+        <div>
+          <h3>${s.name}</h3>
+          <div class="ministry">${s.ministry}</div>
+          <div class="badge-row">
+            <span class="badge badge-cat">${s.category}</span>
+            <span class="badge badge-state">${s.state}</span>
+          </div>
+        </div>
+        <button class="bookmark-btn ${isSaved ? "active" : ""}" onclick="toggleSave(${s.id})" title="Save scheme">🔖</button>
+      </div>
+      <p class="desc">${s.desc}</p>
+      <div class="eligibility"><strong>Eligibility</strong>${s.eligibility}</div>
+      <div class="bottom-row">
+        <span class="benefit">${s.benefit}</span>
+        <a class="apply-link" href="#" onclick="return false;">View official scheme details →</a>
+      </div>
+    </div>
+  `;
+  }).join("");
+}
+
+function renderSaved(){
+  const el = document.getElementById("savedList");
+  if(saved.length === 0){
+    el.className = "saved-empty";
+    el.innerHTML = "No schemes saved yet — click the 🔖 icon on any card.";
+    return;
+  }
+  el.className = "";
+  el.innerHTML = saved.map(id=>{
+    const s = SCHEMES.find(x=>x.id===id);
+    if(!s) return "";
+    return `<div class="saved-item"><span>${s.name}</span><button onclick="toggleSave(${id})">Remove</button></div>`;
+  }).join("");
+}
+
+function runEligibilityCheck(){
+  occupationActive = document.getElementById("occupation").value || null;
+  incomeGroupActive = document.getElementById("incomeGroup").value || null;
+  sortMode = "relevance";
+  document.getElementById("sortRelevance").classList.add("active");
+  document.getElementById("sortAZ").classList.remove("active");
+  render();
+}
+function clearEligibility(){
+  document.getElementById("occupation").value = "";
+  document.getElementById("incomeGroup").value = "";
+  occupationActive = null;
+  incomeGroupActive = null;
+  render();
+}
+window.runEligibilityCheck = runEligibilityCheck;
+window.clearEligibility = clearEligibility;
+window.toggleSave = toggleSave;
+
+[searchInput, categoryFilter, stateFilter, incomeFilter].forEach(el=>{
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+});
+
+render();
+renderSaved();
+</script>
+</body>
+</html>
